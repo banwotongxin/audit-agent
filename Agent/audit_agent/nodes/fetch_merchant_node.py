@@ -2,6 +2,9 @@
 获取商户信息节点
 """
 
+from typing import Any
+
+
 from ..state import AuditState
 from ..tools import fetch_merchant_tool
 
@@ -25,10 +28,10 @@ def fetch_merchant_node(state: AuditState) -> dict:
     print(f"[步骤1] 获取商户审核信息...")
     
     # 调用工具获取商户信息
-    merchant_info = fetch_merchant_tool.invoke(merchant_id)
+    merchant_info: Any = fetch_merchant_tool.invoke(merchant_id)
     
     # 打印信息
-    audit_fields = merchant_info.get('audit_fields', [])
+    audit_fields: Any = merchant_info.get('audit_fields', [])
     print(f"  - 审核字段数量: {len(audit_fields)}")
     print(f"  - 审核字段: {', '.join(audit_fields)}\n")
     

@@ -1,0 +1,821 @@
+{
+  "merchants": [
+    {
+      "merchant_id": "INT_M001",
+      "audit_fields": [
+        "company_registration_number",
+        "legal_entity_name",
+        "company_type",
+        "country_of_registration",
+        "tax_id",
+        "business_category",
+        "industry_code",
+        "business_description",
+        "registered_address",
+        "business_address",
+        "contact_phone",
+        "email",
+        "website",
+        "director_name",
+        "authorized_representative",
+        "shareholders",
+        "registered_capital",
+        "annual_revenue",
+        "date_of_establishment",
+        "business_license_valid",
+        "operating_regions",
+        "sanctions_check",
+        "pep_check",
+        "aml_compliance"
+      ],
+      "audit_data": {
+        "company_registration_number": "USDE123456789",
+        "legal_entity_name": "Global Tech Solutions LLC",
+        "company_type": "LLC",
+        "country_of_registration": "United States",
+        "tax_id": "US123456789",
+        "business_category": "Technology Services",
+        "industry_code": "7371",
+        "business_description": "We provide comprehensive software development and IT consulting services for enterprises across various industries. Our expertise includes cloud computing, artificial intelligence, machine learning, and digital transformation solutions.",
+        "registered_address": "123 Innovation Drive, Suite 100, San Francisco, CA 94105, United States",
+        "business_address": "456 Tech Park, Floor 15, San Francisco, CA 94107, United States",
+        "contact_phone": "+14155551234",
+        "email": "contact@globaltechsolutions.com",
+        "website": "https://www.globaltechsolutions.com",
+        "director_name": "John Michael Anderson",
+        "authorized_representative": "Sarah Johnson",
+        "shareholders": [
+          {
+            "name": "John Michael Anderson",
+            "ownership_percentage": 60,
+            "country": "United States"
+          },
+          {
+            "name": "Sarah Johnson",
+            "ownership_percentage": 25,
+            "country": "United States"
+          },
+          {
+            "name": "Tech Ventures Fund LP",
+            "ownership_percentage": 15,
+            "country": "United States"
+          }
+        ],
+        "registered_capital": 500000,
+        "annual_revenue": 2500000,
+        "date_of_establishment": "2018-05-15",
+        "business_license_valid": true,
+        "operating_regions": [
+          "United States",
+          "Canada",
+          "United Kingdom",
+          "Germany",
+          "Australia"
+        ],
+        "sanctions_check": "clear",
+        "pep_check": "clear",
+        "aml_compliance": "compliant"
+      },
+      "metadata": {
+        "submit_time": "2024-03-15 14:30:00",
+        "merchant_type": "Enterprise",
+        "business_category": "Technology",
+        "region": "North America",
+        "verification_level": "Standard",
+        "risk_level": "Low"
+      }
+    },
+    {
+      "merchant_id": "INT_M002",
+      "audit_fields": [
+        "company_registration_number",
+        "legal_entity_name",
+        "company_type",
+        "country_of_registration",
+        "tax_id",
+        "business_category",
+        "industry_code",
+        "business_description",
+        "registered_address",
+        "contact_phone",
+        "email",
+        "director_name",
+        "shareholders",
+        "registered_capital",
+        "date_of_establishment",
+        "business_license_valid",
+        "operating_regions",
+        "sanctions_check",
+        "pep_check",
+        "aml_compliance"
+      ],
+      "audit_data": {
+        "company_registration_number": "GB987654321",
+        "legal_entity_name": "British Financial Services Ltd",
+        "company_type": "Ltd",
+        "country_of_registration": "United Kingdom",
+        "tax_id": "GB123456789",
+        "business_category": "Financial Services",
+        "industry_code": "6211",
+        "business_description": "We offer comprehensive financial advisory services including investment management, wealth planning, and corporate finance solutions for high-net-worth individuals and institutional clients across Europe and Asia.",
+        "registered_address": "25 Financial Street, London EC2R 8AH, United Kingdom",
+        "contact_phone": "+442071234567",
+        "email": "info@britishfinancial.co.uk",
+        "director_name": "James William Thompson",
+        "shareholders": [
+          {
+            "name": "James William Thompson",
+            "ownership_percentage": 45,
+            "country": "United Kingdom"
+          },
+          {
+            "name": "Elizabeth Rose",
+            "ownership_percentage": 30,
+            "country": "United Kingdom"
+          },
+          {
+            "name": "Global Investment Partners",
+            "ownership_percentage": 25,
+            "country": "United Kingdom"
+          }
+        ],
+        "registered_capital": 1200000,
+        "annual_revenue": 5800000,
+        "date_of_establishment": "2015-03-20",
+        "business_license_valid": true,
+        "operating_regions": [
+          "United Kingdom",
+          "Germany",
+          "France",
+          "Switzerland",
+          "Singapore",
+          "Hong Kong"
+        ],
+        "sanctions_check": "clear",
+        "pep_check": "clear",
+        "aml_compliance": "compliant"
+      },
+      "metadata": {
+        "submit_time": "2024-03-18 09:15:00",
+        "merchant_type": "Enterprise",
+        "business_category": "Financial Services",
+        "region": "Europe",
+        "verification_level": "Enhanced",
+        "risk_level": "Medium"
+      }
+    },
+    {
+      "merchant_id": "INT_M003",
+      "audit_fields": [
+        "company_registration_number",
+        "legal_entity_name",
+        "company_type",
+        "country_of_registration",
+        "tax_id",
+        "business_category",
+        "business_description",
+        "registered_address",
+        "contact_phone",
+        "email",
+        "director_name",
+        "shareholders",
+        "registered_capital",
+        "date_of_establishment",
+        "business_license_valid",
+        "operating_regions",
+        "sanctions_check",
+        "pep_check",
+        "aml_compliance"
+      ],
+      "audit_data": {
+        "company_registration_number": "SG456789012",
+        "legal_entity_name": "Asia Pacific Trading Pte Ltd",
+        "company_type": "Pte Ltd",
+        "country_of_registration": "Singapore",
+        "tax_id": "SG456789012X",
+        "business_category": "Import/Export Trading",
+        "business_description": "We specialize in cross-border trading of consumer electronics, home appliances, and industrial equipment. Our operations span across Asia Pacific region with strong partnerships in manufacturing and distribution.",
+        "registered_address": "8 Marina Boulevard, Level 40, Singapore 018981",
+        "contact_phone": "+6567891234",
+        "email": "sales@asiapacifictrading.sg",
+        "director_name": "David Chen Wei Ming",
+        "shareholders": [
+          {
+            "name": "David Chen Wei Ming",
+            "ownership_percentage": 55,
+            "country": "Singapore"
+          },
+          {
+            "name": "Lee Mei Ling",
+            "ownership_percentage": 25,
+            "country": "Singapore"
+          },
+          {
+            "name": "Chen Family Trust",
+            "ownership_percentage": 20,
+            "country": "Singapore"
+          }
+        ],
+        "registered_capital": 800000,
+        "annual_revenue": 3200000,
+        "date_of_establishment": "2016-08-10",
+        "business_license_valid": true,
+        "operating_regions": [
+          "Singapore",
+          "Malaysia",
+          "Indonesia",
+          "Thailand",
+          "Vietnam",
+          "China",
+          "Japan",
+          "South Korea"
+        ],
+        "sanctions_check": "clear",
+        "pep_check": "clear",
+        "aml_compliance": "compliant"
+      },
+      "metadata": {
+        "submit_time": "2024-03-20 16:45:00",
+        "merchant_type": "SME",
+        "business_category": "Trading",
+        "region": "Asia Pacific",
+        "verification_level": "Standard",
+        "risk_level": "Low"
+      }
+    },
+    {
+      "merchant_id": "INT_M004",
+      "audit_fields": [
+        "company_registration_number",
+        "legal_entity_name",
+        "company_type",
+        "country_of_registration",
+        "tax_id",
+        "business_category",
+        "industry_code",
+        "business_description",
+        "registered_address",
+        "contact_phone",
+        "email",
+        "website",
+        "director_name",
+        "shareholders",
+        "registered_capital",
+        "date_of_establishment",
+        "business_license_valid",
+        "operating_regions",
+        "sanctions_check",
+        "pep_check",
+        "aml_compliance"
+      ],
+      "audit_data": {
+        "company_registration_number": "DE123789456",
+        "legal_entity_name": "German Automotive Parts GmbH",
+        "company_type": "GmbH",
+        "country_of_registration": "Germany",
+        "tax_id": "DE123456789",
+        "business_category": "Manufacturing",
+        "industry_code": "3714",
+        "business_description": "We are a leading manufacturer of precision automotive parts and components, specializing in engine components, transmission systems, and safety-critical parts for major automotive brands worldwide.",
+        "registered_address": "Industriestraße 45, 70565 Stuttgart, Germany",
+        "contact_phone": "+497111234567",
+        "email": "info@germanautomotive.de",
+        "website": "https://www.germanautomotiveparts.de",
+        "director_name": "Hans Friedrich Mueller",
+        "shareholders": [
+          {
+            "name": "Hans Friedrich Mueller",
+            "ownership_percentage": 40,
+            "country": "Germany"
+          },
+          {
+            "name": "Klaus Werner Schmidt",
+            "ownership_percentage": 30,
+            "country": "Germany"
+          },
+          {
+            "name": "Anna Maria Bauer",
+            "ownership_percentage": 20,
+            "country": "Germany"
+          },
+          {
+            "name": "German Industrial Fund",
+            "ownership_percentage": 10,
+            "country": "Germany"
+          }
+        ],
+        "registered_capital": 2000000,
+        "annual_revenue": 15000000,
+        "date_of_establishment": "2008-11-15",
+        "business_license_valid": true,
+        "operating_regions": [
+          "Germany",
+          "France",
+          "Italy",
+          "Spain",
+          "Poland",
+          "Czech Republic",
+          "United States",
+          "China"
+        ],
+        "sanctions_check": "clear",
+        "pep_check": "clear",
+        "aml_compliance": "compliant"
+      },
+      "metadata": {
+        "submit_time": "2024-03-22 11:20:00",
+        "merchant_type": "Enterprise",
+        "business_category": "Manufacturing",
+        "region": "Europe",
+        "verification_level": "Standard",
+        "risk_level": "Low"
+      }
+    },
+    {
+      "merchant_id": "INT_M005",
+      "audit_fields": [
+        "company_registration_number",
+        "legal_entity_name",
+        "company_type",
+        "country_of_registration",
+        "tax_id",
+        "business_category",
+        "business_description",
+        "registered_address",
+        "contact_phone",
+        "email",
+        "director_name",
+        "shareholders",
+        "registered_capital",
+        "date_of_establishment",
+        "business_license_valid",
+        "operating_regions",
+        "sanctions_check",
+        "pep_check",
+        "aml_compliance"
+      ],
+      "audit_data": {
+        "company_registration_number": "AE789123456",
+        "legal_entity_name": "Middle East Logistics Services FZE",
+        "company_type": "Other",
+        "country_of_registration": "United Arab Emirates",
+        "tax_id": "AE123456789",
+        "business_category": "Logistics and Supply Chain",
+        "business_description": "We provide comprehensive logistics and supply chain management services including freight forwarding, warehousing, customs clearance, and distribution across the Middle East and North Africa region.",
+        "registered_address": "Jebel Ali Free Zone, Building 15, Office 302, Dubai, United Arab Emirates",
+        "contact_phone": "+97141234567",
+        "email": "operations@melogistics.ae",
+        "director_name": "Ahmed Al-Rashid",
+        "shareholders": [
+          {
+            "name": "Ahmed Al-Rashid",
+            "ownership_percentage": 50,
+            "country": "United Arab Emirates"
+          },
+          {
+            "name": "Mohammed Al-Hassan",
+            "ownership_percentage": 30,
+            "country": "United Arab Emirates"
+          },
+          {
+            "name": "Gulf Investment Holdings",
+            "ownership_percentage": 20,
+            "country": "United Arab Emirates"
+          }
+        ],
+        "registered_capital": 750000,
+        "annual_revenue": 4200000,
+        "date_of_establishment": "2019-02-28",
+        "business_license_valid": true,
+        "operating_regions": [
+          "United Arab Emirates",
+          "Saudi Arabia",
+          "Qatar",
+          "Kuwait",
+          "Bahrain",
+          "Oman",
+          "Egypt",
+          "Jordan"
+        ],
+        "sanctions_check": "clear",
+        "pep_check": "clear",
+        "aml_compliance": "compliant"
+      },
+      "metadata": {
+        "submit_time": "2024-03-25 08:50:00",
+        "merchant_type": "SME",
+        "business_category": "Logistics",
+        "region": "Middle East",
+        "verification_level": "Standard",
+        "risk_level": "Low"
+      }
+    },
+    {
+      "merchant_id": "INT_M006",
+      "audit_fields": [
+        "company_registration_number",
+        "legal_entity_name",
+        "company_type",
+        "country_of_registration",
+        "tax_id",
+        "business_category",
+        "industry_code",
+        "business_description",
+        "registered_address",
+        "contact_phone",
+        "email",
+        "website",
+        "director_name",
+        "shareholders",
+        "registered_capital",
+        "annual_revenue",
+        "date_of_establishment",
+        "business_license_valid",
+        "operating_regions",
+        "sanctions_check",
+        "pep_check",
+        "aml_compliance"
+      ],
+      "audit_data": {
+        "company_registration_number": "JP012345678",
+        "legal_entity_name": "Tokyo Digital Innovations K.K.",
+        "company_type": "K.K.",
+        "country_of_registration": "Japan",
+        "tax_id": "JP1234567890",
+        "business_category": "Software Development",
+        "industry_code": "7372",
+        "business_description": "We develop cutting-edge software solutions for enterprise clients, specializing in fintech applications, blockchain technology, AI-powered analytics platforms, and cloud-native microservices architectures.",
+        "registered_address": "Shibuya Scramble Square, 2-24-12 Shibuya, Shibuya-ku, Tokyo 150-0002, Japan",
+        "contact_phone": "+81312345678",
+        "email": "contact@tokyodigital.jp",
+        "website": "https://www.tokyodigitalinnovations.jp",
+        "director_name": "Tanaka Hiroshi",
+        "shareholders": [
+          {
+            "name": "Tanaka Hiroshi",
+            "ownership_percentage": 35,
+            "country": "Japan"
+          },
+          {
+            "name": "Suzuki Yuki",
+            "ownership_percentage": 25,
+            "country": "Japan"
+          },
+          {
+            "name": "Watanabe Kenji",
+            "ownership_percentage": 20,
+            "country": "Japan"
+          },
+          {
+            "name": "Softbank Vision Fund",
+            "ownership_percentage": 20,
+            "country": "Japan"
+          }
+        ],
+        "registered_capital": 100000000,
+        "annual_revenue": 850000000,
+        "date_of_establishment": "2017-04-01",
+        "business_license_valid": true,
+        "operating_regions": [
+          "Japan",
+          "United States",
+          "Singapore",
+          "United Kingdom",
+          "Germany"
+        ],
+        "sanctions_check": "clear",
+        "pep_check": "clear",
+        "aml_compliance": "compliant"
+      },
+      "metadata": {
+        "submit_time": "2024-03-28 14:10:00",
+        "merchant_type": "Enterprise",
+        "business_category": "Technology",
+        "region": "Asia Pacific",
+        "verification_level": "Standard",
+        "risk_level": "Low"
+      }
+    },
+    {
+      "merchant_id": "INT_M007",
+      "audit_fields": [
+        "company_registration_number",
+        "legal_entity_name",
+        "company_type",
+        "country_of_registration",
+        "tax_id",
+        "business_category",
+        "business_description",
+        "registered_address",
+        "contact_phone",
+        "email",
+        "director_name",
+        "shareholders",
+        "registered_capital",
+        "date_of_establishment",
+        "business_license_valid",
+        "operating_regions",
+        "sanctions_check",
+        "pep_check",
+        "aml_compliance"
+      ],
+      "audit_data": {
+        "company_registration_number": "BR456789012",
+        "legal_entity_name": "Brazilian Agribusiness Export Ltda",
+        "company_type": "Ltda",
+        "country_of_registration": "Brazil",
+        "tax_id": "BR12345678901234",
+        "business_category": "Agriculture and Export",
+        "business_description": "We export premium Brazilian agricultural products including soybeans, coffee, sugar, and beef to international markets. Our operations span across major agricultural regions in Brazil with direct relationships with farmers and cooperatives.",
+        "registered_address": "Av. Paulista, 1000, 10º Andar, São Paulo, SP, 01310-100, Brazil",
+        "contact_phone": "+5511987654321",
+        "email": "exports@brazilagribusiness.com.br",
+        "director_name": "Carlos Eduardo Santos",
+        "shareholders": [
+          {
+            "name": "Carlos Eduardo Santos",
+            "ownership_percentage": 60,
+            "country": "Brazil"
+          },
+          {
+            "name": "Maria Fernanda Oliveira",
+            "ownership_percentage": 25,
+            "country": "Brazil"
+          },
+          {
+            "name": "Brazil Agricultural Investment Fund",
+            "ownership_percentage": 15,
+            "country": "Brazil"
+          }
+        ],
+        "registered_capital": 2500000,
+        "annual_revenue": 12000000,
+        "date_of_establishment": "2014-07-20",
+        "business_license_valid": true,
+        "operating_regions": [
+          "Brazil",
+          "China",
+          "European Union",
+          "United States",
+          "Middle East"
+        ],
+        "sanctions_check": "clear",
+        "pep_check": "clear",
+        "aml_compliance": "compliant"
+      },
+      "metadata": {
+        "submit_time": "2024-03-30 10:30:00",
+        "merchant_type": "Enterprise",
+        "business_category": "Agriculture",
+        "region": "South America",
+        "verification_level": "Standard",
+        "risk_level": "Low"
+      }
+    },
+    {
+      "merchant_id": "INT_M008",
+      "audit_fields": [
+        "company_registration_number",
+        "legal_entity_name",
+        "company_type",
+        "country_of_registration",
+        "tax_id",
+        "business_category",
+        "business_description",
+        "registered_address",
+        "contact_phone",
+        "email",
+        "director_name",
+        "shareholders",
+        "registered_capital",
+        "date_of_establishment",
+        "business_license_valid",
+        "operating_regions",
+        "sanctions_check",
+        "pep_check",
+        "aml_compliance"
+      ],
+      "audit_data": {
+        "company_registration_number": "AU123456789",
+        "legal_entity_name": "Australian Mining Ventures Pty Ltd",
+        "company_type": "Pty Ltd",
+        "country_of_registration": "Australia",
+        "tax_id": "AU12345678901",
+        "business_category": "Mining and Resources",
+        "business_description": "We operate mining exploration and extraction projects across Australia, focusing on iron ore, copper, and rare earth minerals. Our operations adhere to strict environmental standards and sustainable mining practices.",
+        "registered_address": "Level 20, 140 William Street, Melbourne, VIC 3000, Australia",
+        "contact_phone": "+61398765432",
+        "email": "investorrelations@ausmining.com.au",
+        "director_name": "William James Patterson",
+        "shareholders": [
+          {
+            "name": "William James Patterson",
+            "ownership_percentage": 40,
+            "country": "Australia"
+          },
+          {
+            "name": "Sarah Louise Mitchell",
+            "ownership_percentage": 30,
+            "country": "Australia"
+          },
+          {
+            "name": "Australian Superannuation Fund",
+            "ownership_percentage": 20,
+            "country": "Australia"
+          },
+          {
+            "name": "Global Resources Investment Fund",
+            "ownership_percentage": 10,
+            "country": "Australia"
+          }
+        ],
+        "registered_capital": 5000000,
+        "annual_revenue": 28000000,
+        "date_of_establishment": "2012-09-15",
+        "business_license_valid": true,
+        "operating_regions": [
+          "Australia",
+          "Indonesia",
+          "Papua New Guinea",
+          "Chile"
+        ],
+        "sanctions_check": "clear",
+        "pep_check": "clear",
+        "aml_compliance": "compliant"
+      },
+      "metadata": {
+        "submit_time": "2024-04-01 13:25:00",
+        "merchant_type": "Enterprise",
+        "business_category": "Mining",
+        "region": "Oceania",
+        "verification_level": "Enhanced",
+        "risk_level": "Medium"
+      }
+    },
+    {
+      "merchant_id": "INT_M009",
+      "audit_fields": [
+        "company_registration_number",
+        "legal_entity_name",
+        "company_type",
+        "country_of_registration",
+        "tax_id",
+        "business_category",
+        "industry_code",
+        "business_description",
+        "registered_address",
+        "contact_phone",
+        "email",
+        "website",
+        "director_name",
+        "shareholders",
+        "registered_capital",
+        "date_of_establishment",
+        "business_license_valid",
+        "operating_regions",
+        "sanctions_check",
+        "pep_check",
+        "aml_compliance"
+      ],
+      "audit_data": {
+        "company_registration_number": "CA789456123",
+        "legal_entity_name": "Canadian Clean Energy Corp",
+        "company_type": "Corp",
+        "country_of_registration": "Canada",
+        "tax_id": "CA123456789",
+        "business_category": "Renewable Energy",
+        "industry_code": "4911",
+        "business_description": "We develop and operate renewable energy projects including solar farms, wind parks, and hydroelectric facilities across North America. Our mission is to accelerate the transition to clean energy through innovative technologies.",
+        "registered_address": "Suite 1800, 100 Queen Street, Toronto, ON M5H 0B4, Canada",
+        "contact_phone": "+14165551234",
+        "email": "info@canadiancleanenergy.ca",
+        "website": "https://www.canadiancleanenergy.ca",
+        "director_name": "Michael Robert Campbell",
+        "shareholders": [
+          {
+            "name": "Michael Robert Campbell",
+            "ownership_percentage": 35,
+            "country": "Canada"
+          },
+          {
+            "name": "Jennifer Anne Williams",
+            "ownership_percentage": 25,
+            "country": "Canada"
+          },
+          {
+            "name": "Ontario Teachers' Pension Plan",
+            "ownership_percentage": 25,
+            "country": "Canada"
+          },
+          {
+            "name": "Green Investment Fund",
+            "ownership_percentage": 15,
+            "country": "Canada"
+          }
+        ],
+        "registered_capital": 8000000,
+        "annual_revenue": 35000000,
+        "date_of_establishment": "2015-06-12",
+        "business_license_valid": true,
+        "operating_regions": [
+          "Canada",
+          "United States",
+          "Mexico"
+        ],
+        "sanctions_check": "clear",
+        "pep_check": "clear",
+        "aml_compliance": "compliant"
+      },
+      "metadata": {
+        "submit_time": "2024-04-03 09:45:00",
+        "merchant_type": "Enterprise",
+        "business_category": "Energy",
+        "region": "North America",
+        "verification_level": "Standard",
+        "risk_level": "Low"
+      }
+    },
+    {
+      "merchant_id": "INT_M010",
+      "audit_fields": [
+        "company_registration_number",
+        "legal_entity_name",
+        "company_type",
+        "country_of_registration",
+        "tax_id",
+        "business_category",
+        "business_description",
+        "registered_address",
+        "contact_phone",
+        "email",
+        "director_name",
+        "shareholders",
+        "registered_capital",
+        "date_of_establishment",
+        "business_license_valid",
+        "operating_regions",
+        "sanctions_check",
+        "pep_check",
+        "aml_compliance"
+      ],
+      "audit_data": {
+        "company_registration_number": "CH987654321",
+        "legal_entity_name": "Swiss Pharmaceutical Innovations AG",
+        "company_type": "AG",
+        "country_of_registration": "Switzerland",
+        "tax_id": "CH123456789",
+        "business_category": "Pharmaceutical Manufacturing",
+        "business_description": "We research, develop, and manufacture innovative pharmaceutical products and medical devices for global healthcare markets. Our portfolio includes treatments for chronic diseases, rare conditions, and advanced therapeutic solutions.",
+        "registered_address": "Bahnhofstrasse 100, 8001 Zürich, Switzerland",
+        "contact_phone": "+41441234567",
+        "email": "corporate@swisspharma.ch",
+        "director_name": "Thomas Hans Weber",
+        "shareholders": [
+          {
+            "name": "Thomas Hans Weber",
+            "ownership_percentage": 30,
+            "country": "Switzerland"
+          },
+          {
+            "name": "Anna Claudia Brunner",
+            "ownership_percentage": 20,
+            "country": "Switzerland"
+          },
+          {
+            "name": "Swiss National Bank Investment Fund",
+            "ownership_percentage": 25,
+            "country": "Switzerland"
+          },
+          {
+            "name": "Global Healthcare Fund",
+            "ownership_percentage": 25,
+            "country": "Switzerland"
+          }
+        ],
+        "registered_capital": 15000000,
+        "annual_revenue": 85000000,
+        "date_of_establishment": "2005-03-08",
+        "business_license_valid": true,
+        "operating_regions": [
+          "Switzerland",
+          "European Union",
+          "United States",
+          "Japan",
+          "China",
+          "India"
+        ],
+        "sanctions_check": "clear",
+        "pep_check": "clear",
+        "aml_compliance": "compliant"
+      },
+      "metadata": {
+        "submit_time": "2024-04-05 11:15:00",
+        "merchant_type": "Enterprise",
+        "business_category": "Pharmaceutical",
+        "region": "Europe",
+        "verification_level": "Enhanced",
+        "risk_level": "Low"
+      }
+    }
+  ]
+}

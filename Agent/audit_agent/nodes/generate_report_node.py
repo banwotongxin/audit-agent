@@ -2,6 +2,9 @@
 生成审核报告节点
 """
 
+from typing import Any
+
+
 from ..state import AuditState
 from ..tools import report_tool
 
@@ -19,7 +22,7 @@ def generate_report_node(state: AuditState) -> dict:
     print(f"\n[步骤4] 生成审核报告...")
     
     # 调用工具生成报告
-    report = report_tool.invoke(
+    report: Any = report_tool.invoke(
         merchant_id=state['merchant_id'],
         audit_results=state['field_results']
     )

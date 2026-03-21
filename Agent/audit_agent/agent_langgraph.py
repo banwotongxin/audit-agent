@@ -2,6 +2,7 @@
 审核Agent核心实现 - 基于LangGraph StateGraph
 """
 
+from langgraph.graph.state import CompiledStateGraph
 from typing import Dict, Any, Optional
 from langgraph.graph import StateGraph, END
 from langgraph.checkpoint.sqlite import SqliteSaver
@@ -166,7 +167,7 @@ class AuditAgent:
         
         return workflow
     
-    def _compile_workflow(self):
+    def _compile_workflow(self) -> CompiledStateGraph[Any, None, Any, Any]:
         """
         编译工作流图
         
@@ -195,12 +196,12 @@ class AuditAgent:
         initial_state = create_initial_state(merchant_id)
         
         # 配置（用于记忆系统）
-        config = {}
+        config: dict[Any, Any] = {}
         if thread_id:
             config["configurable"] = {"thread_id": thread_id}
         
         # 执行工作流
-        final_state = self.app.invoke(initial_state, config=config)
+        final_state: dict[str, Any] | Any = self.app.invoke(input=initial_state, config=config)
         
         # 获取报告
         report = final_state.get('report', {})

@@ -27,7 +27,7 @@ Thinking 1: 分析审核需求
     print(thinking.strip())
     
     # 添加到思考过程
-    thinking_process = state['thinking_process'] + [thinking.strip()]
+    thinking_process: list[str] = state['thinking_process'] + [thinking.strip()]
     
     return {
         'thinking_process': thinking_process

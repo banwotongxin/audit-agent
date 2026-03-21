@@ -2,6 +2,9 @@
 获取商户审核信息工具 - LangChain Tool
 """
 
+from mcp_client.merchant_mcp import MerchantMCPClient
+
+
 from typing import Dict, Any, Optional
 from langchain.tools import Tool
 from ..mcp_client import MerchantMCPClient
@@ -55,7 +58,7 @@ _mcp_client: Optional[MerchantMCPClient] = None
 def set_mcp_client(client: Optional[MerchantMCPClient]):
     """设置全局MCP客户端"""
     global _mcp_client
-    _mcp_client = client
+    _mcp_client: MerchantMCPClient | None = client
 
 
 def _fetch_merchant_wrapper(merchant_id: str) -> Dict[str, Any]:

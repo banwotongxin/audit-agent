@@ -1,0 +1,467 @@
+{
+  "rules": [
+    {
+      "rule_id": "INT_RULE_001",
+      "field_name": "company_registration_number",
+      "rule_type": "field",
+      "validation": {
+        "pattern": "^[A-Z0-9]{5,20}$",
+        "required": true,
+        "description": "Company registration number format"
+      },
+      "error_message": "Company registration number format is invalid. Must be 5-20 alphanumeric characters",
+      "priority": "high",
+      "description": "Validate company registration number format"
+    },
+    {
+      "rule_id": "INT_RULE_002",
+      "field_name": "legal_entity_name",
+      "rule_type": "field",
+      "validation": {
+        "min_length": 2,
+        "max_length": 200,
+        "required": true,
+        "pattern": "^[A-Za-z0-9\\s\\.,\\-&'()]+$"
+      },
+      "error_message": "Legal entity name must be 2-200 characters and contain only valid characters",
+      "priority": "high",
+      "description": "Validate legal entity name"
+    },
+    {
+      "rule_id": "INT_RULE_003",
+      "field_name": "company_type",
+      "rule_type": "field",
+      "validation": {
+        "required": true,
+        "allowed_values": [
+          "LLC",
+          "Corp",
+          "Ltd",
+          "PLC",
+          "GmbH",
+          "AG",
+          "S.A.",
+          "B.V.",
+          "S.p.A.",
+          "K.K.",
+          "Ltd.",
+          "Pty Ltd",
+          "Inc.",
+          "Partnership",
+          "Sole Proprietorship",
+          "Other"
+        ]
+      },
+      "error_message": "Company type must be one of the allowed values",
+      "priority": "high",
+      "description": "Validate company type"
+    },
+    {
+      "rule_id": "INT_RULE_004",
+      "field_name": "country_of_registration",
+      "rule_type": "field",
+      "validation": {
+        "required": true,
+        "min_length": 2,
+        "max_length": 100,
+        "pattern": "^[A-Za-z\\s]+$"
+      },
+      "error_message": "Country of registration must be a valid country name",
+      "priority": "high",
+      "description": "Validate country of registration"
+    },
+    {
+      "rule_id": "INT_RULE_005",
+      "field_name": "tax_id",
+      "rule_type": "field",
+      "validation": {
+        "pattern": "^[A-Z0-9]{8,20}$",
+        "required": true,
+        "description": "Tax ID or VAT number format"
+      },
+      "error_message": "Tax ID/VAT number format is invalid. Must be 8-20 alphanumeric characters",
+      "priority": "high",
+      "description": "Validate Tax ID/VAT number"
+    },
+    {
+      "rule_id": "INT_RULE_006",
+      "field_name": "business_category",
+      "rule_type": "field",
+      "validation": {
+        "required": true,
+        "min_length": 2,
+        "max_length": 100
+      },
+      "error_message": "Business category is required and must be 2-100 characters",
+      "priority": "high",
+      "description": "Validate business category"
+    },
+    {
+      "rule_id": "INT_RULE_007",
+      "field_name": "industry_code",
+      "rule_type": "field",
+      "validation": {
+        "pattern": "^[0-9]{4,6}$",
+        "required": false,
+        "description": "SIC or NAICS industry code"
+      },
+      "error_message": "Industry code must be 4-6 digits (SIC or NAICS format)",
+      "priority": "medium",
+      "description": "Validate industry code (SIC/NAICS)"
+    },
+    {
+      "rule_id": "INT_RULE_008",
+      "field_name": "business_description",
+      "rule_type": "field",
+      "validation": {
+        "min_length": 20,
+        "max_length": 1000,
+        "required": true
+      },
+      "error_message": "Business description must be 20-1000 characters",
+      "priority": "medium",
+      "description": "Validate business description"
+    },
+    {
+      "rule_id": "INT_RULE_009",
+      "field_name": "registered_address",
+      "rule_type": "field",
+      "validation": {
+        "min_length": 10,
+        "max_length": 500,
+        "required": true,
+        "pattern": "^[A-Za-z0-9\\s\\.,#\\-/]+$"
+      },
+      "error_message": "Registered address must be detailed and valid (10-500 characters)",
+      "priority": "high",
+      "description": "Validate registered address"
+    },
+    {
+      "rule_id": "INT_RULE_010",
+      "field_name": "business_address",
+      "rule_type": "field",
+      "validation": {
+        "min_length": 10,
+        "max_length": 500,
+        "required": false,
+        "pattern": "^[A-Za-z0-9\\s\\.,#\\-/]+$"
+      },
+      "error_message": "Business address must be detailed and valid if provided",
+      "priority": "medium",
+      "description": "Validate business address"
+    },
+    {
+      "rule_id": "INT_RULE_011",
+      "field_name": "contact_phone",
+      "rule_type": "field",
+      "validation": {
+        "pattern": "^\\+[1-9]\\d{1,14}$",
+        "required": true
+      },
+      "error_message": "Contact phone must be in international format (e.g., +1234567890)",
+      "priority": "high",
+      "description": "Validate contact phone in international format"
+    },
+    {
+      "rule_id": "INT_RULE_012",
+      "field_name": "email",
+      "rule_type": "field",
+      "validation": {
+        "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+        "required": true
+      },
+      "error_message": "Email format is invalid",
+      "priority": "high",
+      "description": "Validate email address"
+    },
+    {
+      "rule_id": "INT_RULE_013",
+      "field_name": "website",
+      "rule_type": "field",
+      "validation": {
+        "pattern": "^https?:\\/\\/(www\\.)?[a-zA-Z0-9-]+(\\.[a-zA-Z]{2,})+",
+        "required": false
+      },
+      "error_message": "Website URL format is invalid",
+      "priority": "low",
+      "description": "Validate website URL"
+    },
+    {
+      "rule_id": "INT_RULE_014",
+      "field_name": "director_name",
+      "rule_type": "field",
+      "validation": {
+        "min_length": 2,
+        "max_length": 100,
+        "required": true,
+        "pattern": "^[A-Za-z\\s\\-']+$"
+      },
+      "error_message": "Director name must be 2-100 characters and contain only letters, spaces, hyphens, and apostrophes",
+      "priority": "high",
+      "description": "Validate director/CEO name"
+    },
+    {
+      "rule_id": "INT_RULE_015",
+      "field_name": "authorized_representative",
+      "rule_type": "field",
+      "validation": {
+        "min_length": 2,
+        "max_length": 100,
+        "required": false,
+        "pattern": "^[A-Za-z\\s\\-']+$"
+      },
+      "error_message": "Authorized representative name format is invalid",
+      "priority": "medium",
+      "description": "Validate authorized representative"
+    },
+    {
+      "rule_id": "INT_RULE_016",
+      "field_name": "shareholders",
+      "rule_type": "business",
+      "validation": {
+        "min_items": 1,
+        "max_items": 100,
+        "required": true
+      },
+      "error_message": "At least one shareholder is required",
+      "priority": "high",
+      "description": "Validate shareholders information"
+    },
+    {
+      "rule_id": "INT_RULE_017",
+      "field_name": "registered_capital",
+      "rule_type": "field",
+      "validation": {
+        "min_value": 0,
+        "required": true,
+        "currency_support": true
+      },
+      "error_message": "Registered capital must be a non-negative number",
+      "priority": "medium",
+      "description": "Validate registered capital"
+    },
+    {
+      "rule_id": "INT_RULE_018",
+      "field_name": "annual_revenue",
+      "rule_type": "field",
+      "validation": {
+        "min_value": 0,
+        "required": false,
+        "currency_support": true
+      },
+      "error_message": "Annual revenue must be a non-negative number if provided",
+      "priority": "low",
+      "description": "Validate annual revenue"
+    },
+    {
+      "rule_id": "INT_RULE_019",
+      "field_name": "date_of_establishment",
+      "rule_type": "field",
+      "validation": {
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "required": true,
+        "date_validation": {
+          "min_years_ago": 0,
+          "max_years_ago": 200
+        }
+      },
+      "error_message": "Date of establishment must be in YYYY-MM-DD format",
+      "priority": "high",
+      "description": "Validate date of establishment"
+    },
+    {
+      "rule_id": "INT_RULE_020",
+      "field_name": "business_license_valid",
+      "rule_type": "field",
+      "validation": {
+        "required": true,
+        "allowed_values": [true, false, "true", "false"]
+      },
+      "error_message": "Business license validity must be specified",
+      "priority": "high",
+      "description": "Validate business license validity"
+    },
+    {
+      "rule_id": "INT_RULE_021",
+      "field_name": "operating_regions",
+      "rule_type": "business",
+      "validation": {
+        "min_items": 1,
+        "max_items": 50,
+        "required": true
+      },
+      "error_message": "At least one operating region must be specified",
+      "priority": "high",
+      "description": "Validate operating regions"
+    },
+    {
+      "rule_id": "INT_RULE_022",
+      "field_name": "sanctions_check",
+      "rule_type": "risk",
+      "validation": {
+        "required": true,
+        "allowed_values": ["clear", "pending", "flagged"],
+        "auto_check": true
+      },
+      "error_message": "Sanctions status must be verified",
+      "priority": "high",
+      "description": "Risk rule: Check sanctions status"
+    },
+    {
+      "rule_id": "INT_RULE_023",
+      "field_name": "pep_check",
+      "rule_type": "risk",
+      "validation": {
+        "required": true,
+        "allowed_values": ["clear", "pending", "identified"],
+        "auto_check": true
+      },
+      "error_message": "PEP (Politically Exposed Person) status must be verified",
+      "priority": "high",
+      "description": "Risk rule: Check PEP status for directors and shareholders"
+    },
+    {
+      "rule_id": "INT_RULE_024",
+      "field_name": "aml_compliance",
+      "rule_type": "risk",
+      "validation": {
+        "required": true,
+        "allowed_values": ["compliant", "non-compliant", "pending"],
+        "auto_check": true
+      },
+      "error_message": "AML compliance status must be verified",
+      "priority": "high",
+      "description": "Risk rule: Check AML (Anti-Money Laundering) compliance"
+    },
+    {
+      "rule_id": "INT_RULE_025",
+      "field_name": "business_description",
+      "rule_type": "risk",
+      "validation": {
+        "blacklist_keywords": [
+          "weapons",
+          "arms trading",
+          "drug trafficking",
+          "human trafficking",
+          "terrorism",
+          "money laundering",
+          "fraud",
+          "illegal gambling",
+          "counterfeit",
+          "piracy"
+        ],
+        "suspicious_keywords": [
+          "cryptocurrency exchange",
+          "offshore banking",
+          "high-risk investment",
+          "forex trading",
+          "multi-level marketing"
+        ]
+      },
+      "error_message": "Business description contains prohibited or high-risk keywords",
+      "priority": "high",
+      "description": "Risk rule: Check for prohibited or suspicious business activities"
+    },
+    {
+      "rule_id": "INT_RULE_026",
+      "field_name": "industry_code",
+      "rule_type": "business",
+      "validation": {
+        "high_risk_codes": {
+          "7389": "Business Services, NEC - requires additional verification",
+          "7381": "Detective, Guard, and Armored Car Services - requires security license",
+          "7361": "Employment Agencies - requires employment agency license",
+          "6022": "Commercial Banks - requires banking license",
+          "6211": "Security Brokers and Dealers - requires securities license"
+        },
+        "restricted_codes": {
+          "7382": "Security Systems Services - may require special permit",
+          "7397": "Detective and Protective Services - requires license"
+        }
+      },
+      "error_message": "Industry code indicates a regulated or high-risk business requiring additional verification",
+      "priority": "medium",
+      "description": "Business rule: Check for high-risk or regulated industry codes"
+    },
+    {
+      "rule_id": "INT_RULE_027",
+      "field_name": "operating_regions",
+      "rule_type": "business",
+      "validation": {
+        "sanctioned_countries": [
+          "North Korea",
+          "Iran",
+          "Syria",
+          "Cuba",
+          "Crimea",
+          "Donetsk",
+          "Luhansk"
+        ],
+        "high_risk_countries": [
+          "Afghanistan",
+          "Myanmar",
+          "Democratic Republic of Congo",
+          "Iraq",
+          "Libya",
+          "Somalia",
+          "South Sudan",
+          "Sudan",
+          "Venezuela",
+          "Yemen"
+        ]
+      },
+      "error_message": "Operating regions include sanctioned or high-risk countries",
+      "priority": "high",
+      "description": "Risk rule: Check for sanctioned or high-risk operating regions"
+    },
+    {
+      "rule_id": "INT_RULE_028",
+      "field_name": "country_of_registration",
+      "rule_type": "business",
+      "validation": {
+        "offshore_jurisdictions": [
+          "Cayman Islands",
+          "British Virgin Islands",
+          "Bermuda",
+          "Isle of Man",
+          "Jersey",
+          "Guernsey",
+          "Panama",
+          "Seychelles",
+          "Mauritius",
+          "Belize"
+        ],
+        "tax_haven_flags": true
+      },
+      "error_message": "Country of registration is an offshore jurisdiction - requires enhanced due diligence",
+      "priority": "medium",
+      "description": "Business rule: Flag offshore jurisdictions for enhanced due diligence"
+    },
+    {
+      "rule_id": "INT_RULE_029",
+      "field_name": "date_of_establishment",
+      "rule_type": "business",
+      "validation": {
+        "min_operating_years": 2,
+        "warning_years": 1,
+        "description": "Companies less than 1 year old require additional documentation"
+      },
+      "error_message": "Company is too new - requires additional verification and documentation",
+      "priority": "medium",
+      "description": "Business rule: Flag newly established companies"
+    },
+    {
+      "rule_id": "INT_RULE_030",
+      "field_name": "registered_capital",
+      "rule_type": "business",
+      "validation": {
+        "min_capital_usd": 10000,
+        "warning_capital_usd": 50000,
+        "currency_conversion": true
+      },
+      "error_message": "Registered capital is below minimum threshold - requires additional financial verification",
+      "priority": "medium",
+      "description": "Business rule: Check minimum registered capital"
+    }
+  ]
+}

@@ -1,0 +1,1437 @@
+{
+  "meta_info": {
+    "version": "2.0",
+    "last_updated": "2026-03-21",
+    "scope": "WeChat Pay Cross-Border Merchant Onboarding",
+    "compliance_frameworks": [
+      "FATF Recommendations",
+      "OFAC Sanctions",
+      "UN Security Council Resolutions",
+      "EU AML Directives",
+      "GDPR",
+      "PCI-DSS",
+      "Local Payment Regulations"
+    ]
+  },
+  "rules": [
+    {
+      "rule_id": "WXPAY_001",
+      "category": "基础资质",
+      "field_name": "company_registration_number",
+      "rule_type": "field",
+      "validation": {
+        "required": true,
+        "pattern": "^[A-Z0-9]{5,30}$",
+        "country_specific_patterns": {
+          "US": "^[0-9]{2}-[0-9]{7}$",
+          "UK": "^[0-9]{8}$|^[A-Z]{2}[0-9]{6}$",
+          "SG": "^[0-9]{5,6}[A-Z]$",
+          "HK": "^[0-9]{8}$",
+          "JP": "^[0-9]{13}$"
+        },
+        "verification_required": true,
+        "verification_method": "third_party_api"
+      },
+      "error_message": "Company registration number is invalid or cannot be verified",
+      "priority": "high",
+      "description": "验证境外公司注册号,需通过第三方API验证真实性"
+    },
+    {
+      "rule_id": "WXPAY_002",
+      "category": "基础资质",
+      "field_name": "business_license_document",
+      "rule_type": "document",
+      "validation": {
+        "required": true,
+        "document_types": [
+          "Certificate of Incorporation",
+          "Business Registration Certificate",
+          "Articles of Association"
+        ],
+        "verification_required": true,
+        "consular_legalization": {
+          "required_for_countries": [
+            "China",
+            "Vietnam",
+            "Myanmar",
+            "Cambodia",
+            "Laos"
+          ]
+        },
+        "apostille_required": {
+          "required_for_hague_convention_countries": true
+        },
+        "expiry_check": true
+      },
+      "error_message": "Business license document is missing, invalid, or requires consular legalization/apostille",
+      "priority": "high",
+      "description": "验证营业执照文件,特定国家需要领事认证或海牙认证"
+    },
+    {
+      "rule_id": "WXPAY_003",
+      "category": "支付牌照",
+      "field_name": "payment_license",
+      "rule_type": "compliance",
+      "validation": {
+        "required": true,
+        "license_types": [
+          "Cross-border Payment License",
+          "Money Services Business (MSB)",
+          "Payment Institution License",
+          "Electronic Money Institution (EMI) License"
+        ],
+        "jurisdiction_requirements": {
+          "US": ["MSB Registration", "State Money Transmitter License"],
+          "EU": ["PI License", "EMI License"],
+          "HK": ["SVF License"],
+          "SG": ["Payment Services License"],
+          "UK": ["FCA Authorization"]
+        },
+        "validity_check": true,
+        "regulator_verification": true
+      },
+      "error_message": "Valid payment license is required for cross-border payment activities",
+      "priority": "high",
+      "description": "验证支付牌照,不同司法管辖区要求不同"
+    },
+    {
+      "rule_id": "WXPAY_004",
+      "category": "支付牌照",
+      "field_name": "foreign_exchange_registration",
+      "rule_type": "compliance",
+      "validation": {
+        "required": true,
+        "registration_authority": "State Administration of Foreign Exchange (SAFE)",
+        "registration_types": [
+          "Cross-border E-commerce Foreign Exchange Payment",
+          "Service Trade Foreign Exchange Settlement"
+        ],
+        "verification_required": true
+      },
+      "error_message": "SAFE (外汇管理局) registration is required for cross-border payment",
+      "priority": "high",
+      "description": "验证外汇管理局备案,跨境支付必须"
+    },
+    {
+      "rule_id": "WXPAY_005",
+      "category": "反洗钱合规",
+      "field_name": "ofac_sanctions_check",
+      "rule_type": "risk",
+      "validation": {
+        "required": true,
+        "check_types": [
+          "SDN List (Specially Designated Nationals)",
+          "OFAC Consolidated Sanctions List",
+          "Sectoral Sanctions Identifications (SSI)",
+          "Foreign Sanctions Evaders (FSE)"
+        ],
+        "check_scope": [
+          "company",
+          "directors",
+          "shareholders",
+          "ultimate_beneficial_owners",
+          "authorized_signatories"
+        ],
+        "auto_check": true,
+        "api_provider": "third_party_sanctions_screening",
+        "match_threshold": "exact_and_fuzzy",
+        "fuzzy_match_threshold": 0.85
+      },
+      "error_message": "OFAC sanctions check failed - potential match found",
+      "priority": "high",
+      "description": "OFAC制裁名单筛查,包含公司、董事、股东、最终受益人"
+    },
+    {
+      "rule_id": "WXPAY_006",
+      "category": "反洗钱合规",
+      "field_name": "un_sanctions_check",
+      "rule_type": "risk",
+      "validation": {
+        "required": true,
+        "check_types": [
+          "UN Security Council Consolidated List",
+          "Al-Qaida Sanctions List",
+          "Taliban Sanctions List"
+        ],
+        "check_scope": [
+          "company",
+          "directors",
+          "shareholders",
+          "ubo"
+        ],
+        "auto_check": true,
+        "api_provider": "un_sanctions_api"
+      },
+      "error_message": "UN Security Council sanctions list check failed",
+      "priority": "high",
+      "description": "联合国安理会制裁名单筛查"
+    },
+    {
+      "rule_id": "WXPAY_007",
+      "category": "反洗钱合规",
+      "field_name": "eu_sanctions_check",
+      "rule_type": "risk",
+      "validation": {
+        "required_for_regions": ["EU", "EEA"],
+        "check_types": [
+          "EU Consolidated Financial Sanctions List",
+          "EU Terrorist List",
+          "EU Arms Embargo List"
+        ],
+        "check_scope": [
+          "company",
+          "directors",
+          "shareholders",
+          "ubo"
+        ],
+        "auto_check": true
+      },
+      "error_message": "EU sanctions list check failed for EU/EEA operations",
+      "priority": "high",
+      "description": "欧盟制裁名单筛查(欧洲运营必须)"
+    },
+    {
+      "rule_id": "WXPAY_008",
+      "category": "反洗钱合规",
+      "field_name": "fatf_blacklist_check",
+      "rule_type": "risk",
+      "validation": {
+        "required": true,
+        "check_types": [
+          "FATF Black List (High-Risk Jurisdictions)",
+          "FATF Grey List (Jurisdictions under Increased Monitoring)"
+        ],
+        "check_fields": [
+          "country_of_registration",
+          "operating_regions",
+          "ubo_countries",
+          "shareholder_countries",
+          "bank_account_countries"
+        ],
+        "blacklist_countries": [
+          "North Korea",
+          "Iran",
+          "Myanmar"
+        ],
+        "greylist_countries": [
+          "Albania",
+          "Barbados",
+          "Burkina Faso",
+          "Cambodia",
+          "Cayman Islands",
+          "Democratic Republic of the Congo",
+          "Gibraltar",
+          "Haiti",
+          "Jamaica",
+          "Jordan",
+          "Mali",
+          "Morocco",
+          "Myanmar",
+          "Nicaragua",
+          "Pakistan",
+          "Panama",
+          "Philippines",
+          "Senegal",
+          "South Sudan",
+          "Syria",
+          "Tanzania",
+          "Turkey",
+          "Uganda",
+          "United Arab Emirates",
+          "Yemen"
+        ],
+        "action_on_match": {
+          "blacklist": "reject",
+          "greylist": "enhanced_due_diligence"
+        }
+      },
+      "error_message": "FATF blacklist/greylist country detected - enhanced due diligence required",
+      "priority": "high",
+      "description": "FATF黑名单/灰名单国家筛查"
+    },
+    {
+      "rule_id": "WXPAY_009",
+      "category": "反洗钱合规",
+      "field_name": "pep_check",
+      "rule_type": "risk",
+      "validation": {
+        "required": true,
+        "check_scope": [
+          "directors",
+          "shareholders_above_10_percent",
+          "ultimate_beneficial_owners",
+          "authorized_signatories",
+          "senior_management"
+        ],
+        "pep_categories": [
+          "Current PEP",
+          "Former PEP (within 5 years)",
+          "Family Members of PEP",
+          "Close Associates of PEP"
+        ],
+        "risk_levels": {
+          "current_pep": "high",
+          "former_pep": "medium",
+          "family_member": "high",
+          "close_associate": "medium"
+        },
+        "auto_check": true,
+        "api_provider": "third_party_pep_database"
+      },
+      "error_message": "PEP check identified politically exposed persons - enhanced due diligence required",
+      "priority": "high",
+      "description": "政治敏感人物(PEP)筛查,包括现任、离任、家属和关联人"
+    },
+    {
+      "rule_id": "WXPAY_010",
+      "category": "反洗钱合规",
+      "field_name": "aml_program",
+      "rule_type": "compliance",
+      "validation": {
+        "required": true,
+        "program_components": [
+          "Customer Due Diligence (CDD) Policy",
+          "Know Your Customer (KYC) Procedures",
+          "Transaction Monitoring System",
+          "Suspicious Activity Reporting (SAR) Process",
+          "AML Training Program",
+          "Independent AML Audit"
+        ],
+        "documentation_required": true,
+        "annual_review_required": true
+      },
+      "error_message": "Comprehensive AML program documentation is required",
+      "priority": "high",
+      "description": "验证反洗钱合规体系文件"
+    },
+    {
+      "rule_id": "WXPAY_011",
+      "category": "最终受益人",
+      "field_name": "ultimate_beneficial_owners",
+      "rule_type": "business",
+      "validation": {
+        "required": true,
+        "ownership_threshold": "25%",
+        "max_chain_depth": 3,
+        "required_fields": [
+          "full_legal_name",
+          "date_of_birth",
+          "nationality",
+          "country_of_residence",
+          "identification_document",
+          "ownership_percentage"
+        ],
+        "verification_required": true,
+        "ubo_declaration_required": true,
+        "ubo_structure_chart_required": true
+      },
+      "error_message": "Ultimate Beneficial Owners (UBO) information is incomplete or unverifiable",
+      "priority": "high",
+      "description": "最终受益人(UBO)披露,持股≥25%需穿透至自然人"
+    },
+    {
+      "rule_id": "WXPAY_012",
+      "category": "最终受益人",
+      "field_name": "ubo_sanctions_check",
+      "rule_type": "risk",
+      "validation": {
+        "required": true,
+        "check_types": [
+          "OFAC SDN List",
+          "UN Consolidated List",
+          "EU Sanctions List",
+          "Local Sanctions Lists"
+        ],
+        "ubo_ownership_threshold": "10%",
+        "auto_check": true
+      },
+      "error_message": "UBO sanctions screening failed",
+      "priority": "high",
+      "description": "最终受益人制裁名单筛查(持股≥10%)"
+    },
+    {
+      "rule_id": "WXPAY_013",
+      "category": "支付场景",
+      "field_name": "payment_scenario_type",
+      "rule_type": "business",
+      "validation": {
+        "required": true,
+        "allowed_scenarios": [
+          {
+            "type": "e-commerce_physical_goods",
+            "risk_level": "low",
+            "documentation_required": ["product_catalog", "supply_chain_proof"]
+          },
+          {
+            "type": "e-commerce_digital_goods",
+            "risk_level": "medium",
+            "documentation_required": ["content_review_process", "intellectual_property_rights"]
+          },
+          {
+            "type": "online_services",
+            "risk_level": "medium",
+            "documentation_required": ["service_agreement_template", "delivery_proof"]
+          },
+          {
+            "type": "offline_merchant",
+            "risk_level": "low",
+            "documentation_required": ["physical_store_proof", "business_photos"]
+          },
+          {
+            "type": "subscription_service",
+            "risk_level": "medium",
+            "documentation_required": ["subscription_terms", "cancellation_policy"]
+          },
+          {
+            "type": "marketplace",
+            "risk_level": "high",
+            "documentation_required": ["platform_rules", "seller_vetting_process", "escrow_agreement"]
+          }
+        ],
+        "prohibited_scenarios": [
+          "cryptocurrency_trading",
+          "online_gambling",
+          "adult_content",
+          "weapons_trading",
+          "drug_sales",
+          "pyramid_schemes",
+          "unlicensed_financial_services"
+        ]
+      },
+      "error_message": "Payment scenario type is not allowed or requires additional documentation",
+      "priority": "high",
+      "description": "支付场景类型审核,不同场景风险等级不同"
+    },
+    {
+      "rule_id": "WXPAY_014",
+      "category": "支付场景",
+      "field_name": "transaction_volume_estimate",
+      "rule_type": "business",
+      "validation": {
+        "required": true,
+        "volume_tiers": [
+          {
+            "tier": "small",
+            "monthly_volume_usd": [0, 100000],
+            "verification_level": "standard",
+            "review_frequency": "annual"
+          },
+          {
+            "tier": "medium",
+            "monthly_volume_usd": [100001, 1000000],
+            "verification_level": "enhanced",
+            "review_frequency": "semi_annual"
+          },
+          {
+            "tier": "large",
+            "monthly_volume_usd": [1000001, 10000000],
+            "verification_level": "enhanced_plus",
+            "review_frequency": "quarterly"
+          },
+          {
+            "tier": "enterprise",
+            "monthly_volume_usd": [10000001, null],
+            "verification_level": "enterprise",
+            "review_frequency": "monthly"
+          }
+        ],
+        "supporting_documents": ["historical_transaction_data", "sales_projection"]
+      },
+      "error_message": "Transaction volume estimate is required for risk assessment",
+      "priority": "medium",
+      "description": "交易量预估,决定审核级别和复审频率"
+    },
+    {
+      "rule_id": "WXPAY_015",
+      "category": "支付场景",
+      "field_name": "average_transaction_amount",
+      "rule_type": "business",
+      "validation": {
+        "required": true,
+        "amount_ranges": [
+          {
+            "range": "micro",
+            "usd": [0.01, 50],
+            "risk_level": "low",
+            "monitoring": "standard"
+          },
+          {
+            "range": "small",
+            "usd": [51, 500],
+            "risk_level": "low",
+            "monitoring": "standard"
+          },
+          {
+            "range": "medium",
+            "usd": [501, 5000],
+            "risk_level": "medium",
+            "monitoring": "enhanced"
+          },
+          {
+            "range": "large",
+            "usd": [5001, 50000],
+            "risk_level": "high",
+            "monitoring": "enhanced_plus"
+          },
+          {
+            "range": "wholesale",
+            "usd": [50001, null],
+            "risk_level": "very_high",
+            "monitoring": "real_time",
+            "additional_requirements": ["transaction_documentation", "buyer_verification"]
+          }
+        ]
+      },
+      "error_message": "Average transaction amount is required for risk tiering",
+      "priority": "medium",
+      "description": "平均交易金额,影响监控级别"
+    },
+    {
+      "rule_id": "WXPAY_016",
+      "category": "地理风险",
+      "field_name": "operating_regions",
+      "rule_type": "risk",
+      "validation": {
+        "required": true,
+        "min_items": 1,
+        "region_categories": {
+          "prohibited": {
+            "countries": [
+              "North Korea",
+              "Iran",
+              "Syria",
+              "Cuba",
+              "Crimea",
+              "Donetsk People's Republic",
+              "Luhansk People's Republic"
+            ],
+            "action": "reject",
+            "reason": "International sanctions"
+          },
+          "high_risk": {
+            "countries": [
+              "Afghanistan",
+              "Myanmar",
+              "Democratic Republic of Congo",
+              "Iraq",
+              "Libya",
+              "Somalia",
+              "South Sudan",
+              "Sudan",
+              "Venezuela",
+              "Yemen"
+            ],
+            "action": "enhanced_due_diligence",
+            "additional_requirements": [
+              "enhanced_transaction_monitoring",
+              "senior_management_approval",
+              "quarterly_review"
+            ]
+          },
+          "medium_risk": {
+            "countries": [
+              "Albania",
+              "Barbados",
+              "Cambodia",
+              "Cayman Islands",
+              "Gibraltar",
+              "Jamaica",
+              "Jordan",
+              "Mali",
+              "Morocco",
+              "Nicaragua",
+              "Pakistan",
+              "Panama",
+              "Philippines",
+              "Senegal",
+              "Turkey",
+              "Uganda",
+              "United Arab Emirates",
+              "Yemen"
+            ],
+            "action": "standard_due_diligence_with_monitoring",
+            "additional_requirements": ["semi_annual_review"]
+          },
+          "offshore_jurisdictions": {
+            "countries": [
+              "Cayman Islands",
+              "British Virgin Islands",
+              "Bermuda",
+              "Isle of Man",
+              "Jersey",
+              "Guernsey",
+              "Panama",
+              "Seychelles",
+              "Mauritius",
+              "Belize",
+              "Bahamas"
+            ],
+            "action": "ubo_enhanced_disclosure",
+            "additional_requirements": [
+              "ubo_structure_chart",
+              "tax_residency_certificates",
+              "economic_substance_proof"
+            ]
+          }
+        }
+      },
+      "error_message": "Operating regions include prohibited or high-risk jurisdictions",
+      "priority": "high",
+      "description": "经营地区风险评估,分级处理"
+    },
+    {
+      "rule_id": "WXPAY_017",
+      "category": "地理风险",
+      "field_name": "customer_geographic_distribution",
+      "rule_type": "business",
+      "validation": {
+        "required": true,
+        "min_coverage_countries": 1,
+        "prohibited_customer_regions": [
+          "North Korea",
+          "Iran",
+          "Syria",
+          "Cuba",
+          "Crimea",
+          "Donetsk",
+          "Luhansk"
+        ],
+        "high_risk_customer_concentration_threshold": 0.3,
+        "high_risk_customer_regions": [
+          "Afghanistan",
+          "Myanmar",
+          "Iraq",
+          "Libya",
+          "Somalia",
+          "Sudan",
+          "Yemen"
+        ]
+      },
+      "error_message": "Customer geographic distribution includes prohibited regions or excessive high-risk concentration",
+      "priority": "high",
+      "description": "客户地理分布审核,禁止为制裁地区客户提供服务"
+    },
+    {
+      "rule_id": "WXPAY_018",
+      "category": "行业风险",
+      "field_name": "business_category",
+      "rule_type": "risk",
+      "validation": {
+        "required": true,
+        "prohibited_categories": [
+          "Cryptocurrency Exchange",
+          "Online Gambling",
+          "Adult Entertainment",
+          "Weapons Trading",
+          "Drug Dealing",
+          "Pyramid Schemes",
+          "Unlicensed Financial Services",
+          "Counterfeit Goods",
+          "Human Trafficking",
+          "Illegal Wildlife Trade"
+        ],
+        "high_risk_categories": [
+          {
+            "category": "Financial Services",
+            "required_licenses": ["Financial Services License", "Securities License"],
+            "additional_requirements": ["Regulatory Compliance Certificate"]
+          },
+          {
+            "category": "Gaming/Entertainment",
+            "required_licenses": ["Gaming License"],
+            "additional_requirements": ["Age Verification System"]
+          },
+          {
+            "category": "Pharmaceuticals",
+            "required_licenses": ["Pharmaceutical Manufacturing License", "Drug Sales Permit"],
+            "additional_requirements": ["GMP Certification", "Product Registration"]
+          },
+          {
+            "category": "Precious Metals/Gems",
+            "required_licenses": ["Precious Metals Trading License"],
+            "additional_requirements": ["Anti-Money Laundering Program", "Source of Funds Documentation"]
+          },
+          {
+            "category": "Real Estate",
+            "additional_requirements": ["Property Ownership Proof", "AML/KYC for Property Transactions"]
+          }
+        ],
+        "medium_risk_categories": [
+          "E-commerce",
+          "Travel Services",
+          "Digital Services",
+          "Education",
+          "Healthcare Services"
+        ]
+      },
+      "error_message": "Business category is prohibited or high-risk requiring additional licenses",
+      "priority": "high",
+      "description": "行业类别风险审核"
+    },
+    {
+      "rule_id": "WXPAY_019",
+      "category": "行业风险",
+      "field_name": "industry_code",
+      "rule_type": "business",
+      "validation": {
+        "required": true,
+        "code_standards": ["NAICS", "SIC", "ISIC"],
+        "high_risk_naics_codes": [
+          {
+            "code": "523",
+            "description": "Securities, Commodity Contracts, and Other Financial Investments",
+            "risk_level": "very_high",
+            "requirements": ["Securities License", "Investment Advisor Registration"]
+          },
+          {
+            "code": "522",
+            "description": "Credit Intermediation and Related Activities",
+            "risk_level": "very_high",
+            "requirements": ["Banking License", "Consumer Lending License"]
+          },
+          {
+            "code": "713",
+            "description": "Amusement, Gambling, and Recreation Industries",
+            "risk_level": "high",
+            "requirements": ["Gaming License", "Anti-Addiction Program"]
+          },
+          {
+            "code": "446",
+            "description": "Health and Personal Care Stores (Pharmacies)",
+            "risk_level": "high",
+            "requirements": ["Pharmacy License", "Controlled Substances Permit"]
+          }
+        ]
+      },
+      "error_message": "Industry code indicates high-risk business requiring specific licenses",
+      "priority": "high",
+      "description": "行业代码风险审核(NAICS/SIC/ISIC标准)"
+    },
+    {
+      "rule_id": "WXPAY_020",
+      "category": "数据保护",
+      "field_name": "gdpr_compliance",
+      "rule_type": "compliance",
+      "validation": {
+        "required_for_regions": ["EU", "EEA", "UK"],
+        "compliance_requirements": [
+          "Data Protection Officer (DPO) Appointment",
+          "Privacy Policy Publication",
+          "Data Subject Rights Procedures",
+          "Data Processing Agreements",
+          "Cross-border Data Transfer Mechanisms",
+          "Data Breach Notification Procedures",
+          "Privacy Impact Assessments"
+        ],
+        "documentation_required": [
+          "GDPR Compliance Certificate",
+          "DPO Contact Information",
+          "Privacy Policy URL",
+          "Data Processing Agreement Template"
+        ],
+        "validity_check": true
+      },
+      "error_message": "GDPR compliance is required for EU/EEA/UK operations",
+      "priority": "high",
+      "description": "GDPR合规性审核(欧盟运营必须)"
+    },
+    {
+      "rule_id": "WXPAY_021",
+      "category": "数据保护",
+      "field_name": "data_localization_compliance",
+      "rule_type": "compliance",
+      "validation": {
+        "required_for_countries": {
+          "China": {
+            "requirements": [
+              "Data Stored Within Mainland China",
+              "Cross-border Data Transfer Security Assessment",
+              "Personal Information Protection Impact Assessment"
+            ],
+            "regulatory_authority": "CAC (Cyberspace Administration of China)"
+          },
+          "Russia": {
+            "requirements": [
+              "Personal Data of Russian Citizens Stored in Russia",
+              "Roskomnadzor Notification"
+            ],
+            "regulatory_authority": "Roskomnadzor"
+          },
+          "Vietnam": {
+            "requirements": [
+              "Data Localization for Specific Data Types",
+              "Cybersecurity Law Compliance"
+            ],
+            "regulatory_authority": "Ministry of Information and Communications"
+          },
+          "Indonesia": {
+            "requirements": [
+              "Data Localization for Public Sector Data",
+              "Government Regulation 71/2019 Compliance"
+            ],
+            "regulatory_authority": "Ministry of Communication and IT"
+          }
+        },
+        "data_storage_location_required": true,
+        "data_center_certifications": ["ISO 27001", "SOC 2 Type II", "PCI-DSS"]
+      },
+      "error_message": "Data localization compliance is required for specific countries",
+      "priority": "high",
+      "description": "数据本地化合规审核(特定国家要求)"
+    },
+    {
+      "rule_id": "WXPAY_022",
+      "category": "数据保护",
+      "field_name": "pci_dss_compliance",
+      "rule_type": "compliance",
+      "validation": {
+        "required": true,
+        "compliance_level": {
+          "level_1": {
+            "annual_transaction_volume": "> 6 million",
+            "requirements": ["Annual On-site Assessment", "Quarterly Network Scan", "ROC (Report on Compliance)"]
+          },
+          "level_2": {
+            "annual_transaction_volume": "1-6 million",
+            "requirements": ["Annual Self-Assessment Questionnaire (SAQ)", "Quarterly Network Scan"]
+          },
+          "level_3": {
+            "annual_transaction_volume": "20,000-1 million",
+            "requirements": ["Annual SAQ", "Quarterly Network Scan"]
+          },
+          "level_4": {
+            "annual_transaction_volume": "< 20,000",
+            "requirements": ["Annual SAQ", "Quarterly Network Scan (if applicable)"]
+          }
+        },
+        "documentation_required": [
+          "PCI-DSS Attestation of Compliance (AOC)",
+          "PCI-DSS Certificate"
+        ],
+        "validity_check": true,
+        "expiry_notification_days": 90
+      },
+      "error_message": "PCI-DSS compliance is mandatory for all payment merchants",
+      "priority": "high",
+      "description": "PCI-DSS支付卡行业数据安全标准合规"
+    },
+    {
+      "rule_id": "WXPAY_023",
+      "category": "财务合规",
+      "field_name": "bank_account_verification",
+      "rule_type": "compliance",
+      "validation": {
+        "required": true,
+        "account_types": ["Business Account", "Corporate Account"],
+        "prohibited_account_types": ["Personal Account"],
+        "verification_requirements": [
+          "Bank Statement (within 3 months)",
+          "Bank Account Confirmation Letter",
+          "Account Holder Name Match with Company Name"
+        ],
+        "bank_country_risk_check": true,
+        "prohibited_banking_jurisdictions": [
+          "North Korea",
+          "Iran",
+          "Syria",
+          "Cuba"
+        ]
+      },
+      "error_message": "Bank account verification failed or account in prohibited jurisdiction",
+      "priority": "high",
+      "description": "银行账户验证,必须为企业账户"
+    },
+    {
+      "rule_id": "WXPAY_024",
+      "category": "财务合规",
+      "field_name": "financial_statements",
+      "rule_type": "compliance",
+      "validation": {
+        "required": true,
+        "statement_types": [
+          "Audited Financial Statements (Annual)",
+          "Management Accounts (Recent 3 months)",
+          "Bank Statements (Recent 6 months)"
+        ],
+        "auditor_requirements": {
+          "for_public_companies": "Big 4 or Tier-1 Auditor",
+          "for_large_private_companies": "Certified Public Accountant",
+          "for_sme": "Management Accounts Acceptable"
+        },
+        "financial_health_checks": [
+          "Positive Working Capital",
+          "Debt-to-Equity Ratio < 3.0",
+          "Current Ratio > 1.0",
+          "No Material Going Concern Issues"
+        ]
+      },
+      "error_message": "Financial statements are incomplete or indicate financial instability",
+      "priority": "medium",
+      "description": "财务报表审核,评估商户财务健康状况"
+    },
+    {
+      "rule_id": "WXPAY_025",
+      "category": "财务合规",
+      "field_name": "tax_compliance",
+      "rule_type": "compliance",
+      "validation": {
+        "required": true,
+        "tax_types": [
+          {
+            "type": "Corporate Income Tax",
+            "documentation": ["Tax Registration Certificate", "Tax Clearance Certificate"]
+          },
+          {
+            "type": "VAT/GST",
+            "documentation": ["VAT/GST Registration", "VAT/GST Returns"],
+            "required_for_countries": ["EU", "UK", "Australia", "Singapore", "Canada"]
+          },
+          {
+            "type": "Withholding Tax",
+            "documentation": ["WHT Registration", "WHT Certificates"],
+            "required_for_cross_border": true
+          }
+        ],
+        "tax_authority_verification": true,
+        "outstanding_tax_lien_check": true
+      },
+      "error_message": "Tax compliance documentation is incomplete or outstanding tax issues detected",
+      "priority": "high",
+      "description": "税务合规审核,包括企业所得税、VAT/GST、预提税"
+    },
+    {
+      "rule_id": "WXPAY_026",
+      "category": "财务合规",
+      "field_name": "source_of_funds",
+      "rule_type": "compliance",
+      "validation": {
+        "required": true,
+        "funding_sources": [
+          "Shareholder Capital",
+          "Bank Loans",
+          "Revenue from Operations",
+          "Private Equity/VC Investment",
+          "Government Grants"
+        ],
+        "prohibited_funding_sources": [
+          "Anonymous Donations",
+          "Crowdfunding (non-regulated)",
+          "Cryptocurrency Proceeds",
+          "Gambling Winnings"
+        ],
+        "documentation_requirements": {
+          "shareholder_capital": ["Bank Transfer Records", "Shareholder Agreement"],
+          "bank_loans": ["Loan Agreement", "Disbursement Records"],
+          "revenue": ["Audited Financial Statements", "Sales Contracts"],
+          "pe_vc_investment": ["Investment Agreement", "Due Diligence Report"]
+        }
+      },
+      "error_message": "Source of funds is unclear or from prohibited sources",
+      "priority": "high",
+      "description": "资金来源合法性审核"
+    },
+    {
+      "rule_id": "WXPAY_027",
+      "category": "运营能力",
+      "field_name": "years_in_business",
+      "rule_type": "business",
+      "validation": {
+        "required": true,
+        "min_years": 0,
+        "risk_tiers": [
+          {
+            "years": [0, 1],
+            "risk_level": "very_high",
+            "additional_requirements": [
+              "Detailed Business Plan",
+              "Financial Projections (3 years)",
+              "Shareholder Guarantee",
+              "Escrow Account"
+            ]
+          },
+          {
+            "years": [2, 3],
+            "risk_level": "high",
+            "additional_requirements": [
+              "Business Plan",
+              "Financial Projections (2 years)",
+              "Management Experience Proof"
+            ]
+          },
+          {
+            "years": [4, 5],
+            "risk_level": "medium",
+            "additional_requirements": ["Financial Statements"]
+          },
+          {
+            "years": [6, null],
+            "risk_level": "low",
+            "additional_requirements": []
+          }
+        ]
+      },
+      "error_message": "New businesses require additional documentation and risk mitigation measures",
+      "priority": "medium",
+      "description": "经营年限风险评估"
+    },
+    {
+      "rule_id": "WXPAY_028",
+      "category": "运营能力",
+      "field_name": "registered_capital",
+      "rule_type": "business",
+      "validation": {
+        "required": true,
+        "min_capital_usd": 10000,
+        "capital_tiers": [
+          {
+            "tier": "very_low",
+            "usd": [0, 50000],
+            "risk_level": "high",
+            "additional_requirements": ["Shareholder Guarantee", "Financial Reserves"]
+          },
+          {
+            "tier": "low",
+            "usd": [50001, 100000],
+            "risk_level": "medium",
+            "additional_requirements": ["Working Capital Proof"]
+          },
+          {
+            "tier": "medium",
+            "usd": [100001, 500000],
+            "risk_level": "low",
+            "additional_requirements": []
+          },
+          {
+            "tier": "high",
+            "usd": [500001, null],
+            "risk_level": "very_low",
+            "additional_requirements": []
+          }
+        ]
+      },
+      "error_message": "Registered capital is below minimum threshold",
+      "priority": "medium",
+      "description": "注册资本审核"
+    },
+    {
+      "rule_id": "WXPAY_029",
+      "category": "运营能力",
+      "field_name": "website_verification",
+      "rule_type": "field",
+      "validation": {
+        "required": true,
+        "checks": [
+          "Domain Ownership Verification",
+          "SSL Certificate Validity",
+          "Content Completeness (About Us, Terms, Privacy Policy)",
+          "Contact Information Accuracy",
+          "Business Consistency",
+          "No Prohibited Content",
+          "Mobile Responsiveness"
+        ],
+        "content_requirements": [
+          "Company Information",
+          "Products/Services Description",
+          "Pricing Information",
+          "Refund/Return Policy",
+          "Customer Service Contact",
+          "Terms of Service",
+          "Privacy Policy"
+        ]
+      },
+      "error_message": "Website verification failed - missing required content or inconsistencies detected",
+      "priority": "high",
+      "description": "网站验证,确保与申请信息一致"
+    },
+    {
+      "rule_id": "WXPAY_030",
+      "category": "运营能力",
+      "field_name": "customer_support_capability",
+      "rule_type": "business",
+      "validation": {
+        "required": true,
+        "support_channels": {
+          "min_required": 2,
+          "allowed_channels": [
+            "Email",
+            "Phone",
+            "Live Chat",
+            "Helpdesk System",
+            "Social Media",
+            "FAQ/Knowledge Base"
+          ]
+        },
+        "sla_requirements": {
+          "email_response_time_hours": 24,
+          "chat_response_time_minutes": 5,
+          "phone_availability": "Business Hours"
+        },
+        "documentation_required": [
+          "Customer Support Policy",
+          "SLA Documentation",
+          "Complaint Handling Procedure"
+        ]
+      },
+      "error_message": "Customer support capability is insufficient",
+      "priority": "medium",
+      "description": "客户服务能力审核"
+    },
+    {
+      "rule_id": "WXPAY_031",
+      "category": "交易风险",
+      "field_name": "refund_policy",
+      "rule_type": "business",
+      "validation": {
+        "required": true,
+        "policy_components": [
+          "Refund Eligibility Criteria",
+          "Refund Process and Timeline",
+          "Refund Method",
+          "Non-refundable Conditions",
+          "Dispute Resolution Process"
+        ],
+        "max_refund_window_days": 180,
+        "refund_rate_threshold": {
+          "warning": 0.05,
+          "high_risk": 0.10,
+          "critical": 0.15
+        },
+        "documentation_required": true
+      },
+      "error_message": "Refund policy is missing or inadequate",
+      "priority": "high",
+      "description": "退款政策审核"
+    },
+    {
+      "rule_id": "WXPAY_032",
+      "category": "交易风险",
+      "field_name": "chargeback_history",
+      "rule_type": "risk",
+      "validation": {
+        "required": true,
+        "lookback_period_months": 12,
+        "chargeback_rate_thresholds": {
+          "low_risk": "< 0.5%",
+          "medium_risk": "0.5% - 1.0%",
+          "high_risk": "1.0% - 2.0%",
+          "critical": "> 2.0%"
+        },
+        "action_on_threshold": {
+          "high_risk": "enhanced_monitoring",
+          "critical": "reject_or_senior_approval"
+        },
+        "documentation_required": ["Chargeback Report from Previous PSP"]
+      },
+      "error_message": "Chargeback history indicates high risk",
+      "priority": "high",
+      "description": "拒付历史审核(过去12个月)"
+    },
+    {
+      "rule_id": "WXPAY_033",
+      "category": "交易风险",
+      "field_name": "fraud_history",
+      "rule_type": "risk",
+      "validation": {
+        "required": true,
+        "check_types": [
+          "Internal Fraud Database",
+          "Industry Fraud Database",
+          "Previous PSP Fraud Records",
+          "Legal Records Search"
+        ],
+        "fraud_indicators": [
+          "Previous Account Termination for Fraud",
+          "Chargeback Fraud History",
+          "Identity Theft Involvement",
+          "Money Laundering Involvement"
+        ],
+        "action_on_match": "reject"
+      },
+      "error_message": "Fraud history detected - application rejected",
+      "priority": "high",
+      "description": "欺诈历史筛查"
+    },
+    {
+      "rule_id": "WXPAY_034",
+      "category": "交易风险",
+      "field_name": "transaction_monitoring_capability",
+      "rule_type": "compliance",
+      "validation": {
+        "required": true,
+        "monitoring_features": [
+          "Real-time Transaction Screening",
+          "Velocity Checks",
+          "Geo-velocity Analysis",
+          "Device Fingerprinting",
+          "Behavioral Analytics",
+          "ML-based Fraud Detection"
+        ],
+        "alert_management": [
+          "Alert Generation",
+          "Alert Prioritization",
+          "Case Management System",
+          "Escalation Procedures"
+        ],
+        "reporting_capabilities": [
+          "Suspicious Activity Reporting (SAR)",
+          "Transaction Reports",
+          "Fraud Reports",
+          "Regulatory Reports"
+        ]
+      },
+      "error_message": "Transaction monitoring capability is insufficient",
+      "priority": "high",
+      "description": "交易监控能力审核"
+    },
+    {
+      "rule_id": "WXPAY_035",
+      "category": "特殊场景",
+      "field_name": "marketplace_platform_rules",
+      "rule_type": "business",
+      "validation": {
+        "required_for_business_type": "marketplace",
+        "platform_requirements": [
+          "Seller Onboarding and Vetting Process",
+          "Seller KYC/KYB Procedures",
+          "Product Listing Guidelines",
+          "Prohibited Products/Services List",
+          "Seller Performance Metrics",
+          "Buyer Protection Policy",
+          "Dispute Resolution Mechanism",
+          "Escrow/Trust Account Arrangement"
+        ],
+        "seller_vetting_requirements": [
+          "Identity Verification",
+          "Business Registration Check",
+          "Sanctions Screening",
+          "Product Authenticity Verification"
+        ],
+        "documentation_required": [
+          "Platform User Agreement",
+          "Seller Terms and Conditions",
+          "Buyer Protection Policy",
+          "Dispute Resolution Process"
+        ]
+      },
+      "error_message": "Marketplace platform lacks required policies and controls",
+      "priority": "high",
+      "description": "平台型商户特殊审核要求"
+    },
+    {
+      "rule_id": "WXPAY_036",
+      "category": "特殊场景",
+      "field_name": "digital_goods_content_review",
+      "rule_type": "business",
+      "validation": {
+        "required_for_business_type": "digital_goods",
+        "content_categories": {
+          "prohibited": [
+            "Copyright Infringement",
+            "Trademark Infringement",
+            "Malware/Viruses",
+            "Illegal Content",
+            "Hate Speech",
+            "Adult Content (without age verification)"
+          ],
+          "restricted": [
+            "Age-restricted Content",
+            "Medical/Health Content",
+            "Financial Advice"
+          ]
+        },
+        "content_moderation": {
+          "required": true,
+          "methods": ["Automated Filtering", "Manual Review", "User Reporting"]
+        },
+        "intellectual_property_protection": [
+          "DMCA Compliance",
+          "Copyright Infringement Reporting",
+          "Trademark Protection Policy"
+        ]
+      },
+      "error_message": "Digital goods content review process is inadequate",
+      "priority": "high",
+      "description": "数字商品内容审核机制"
+    },
+    {
+      "rule_id": "WXPAY_037",
+      "category": "特殊场景",
+      "field_name": "cross_border_settlement_currency",
+      "rule_type": "business",
+      "validation": {
+        "required": true,
+        "settlement_currencies": {
+          "primary": ["CNY", "USD", "EUR", "GBP", "JPY", "HKD", "SGD"],
+          "secondary": ["AUD", "CAD", "CHF", "NZD", "KRW", "THB", "MYR"]
+        },
+        "currency_risk_management": {
+          "required": true,
+          "hedging_mechanisms": ["Forward Contracts", "Options", "Natural Hedging"],
+          "exchange_rate_source": "Reputable Financial Institution"
+        },
+        "foreign_exchange_compliance": {
+          "required": true,
+          "documentation": ["FX License", "SAFE Registration"]
+        }
+      },
+      "error_message": "Cross-border settlement currency arrangement is non-compliant",
+      "priority": "high",
+      "description": "跨境结算币种合规"
+    },
+    {
+      "rule_id": "WXPAY_038",
+      "category": "法律风险",
+      "field_name": "litigation_history",
+      "rule_type": "risk",
+      "validation": {
+        "required": true,
+        "check_types": [
+          "Civil Litigation",
+          "Criminal Proceedings",
+          "Regulatory Actions",
+          "Bankruptcy Filings"
+        ],
+        "lookback_period_years": 5,
+        "material_litigation_threshold_usd": 100000,
+        "action_on_material_litigation": "enhanced_due_diligence",
+        "excluded_litigation_types": [
+          "Minor Contract Disputes (settled)",
+          "Employment Disputes (resolved)"
+        ]
+      },
+      "error_message": "Material litigation history requires additional review",
+      "priority": "medium",
+      "description": "诉讼历史审查"
+    },
+    {
+      "rule_id": "WXPAY_039",
+      "category": "法律风险",
+      "field_name": "regulatory_enforcement_history",
+      "rule_type": "risk",
+      "validation": {
+        "required": true,
+        "enforcement_types": [
+          "Financial Regulatory Penalties",
+          "Consumer Protection Violations",
+          "Data Protection Violations",
+          "Anti-trust Violations",
+          "Environmental Violations"
+        ],
+        "lookback_period_years": 7,
+        "severity_levels": {
+          "critical": ["License Revocation", "Criminal Conviction", "Major Fraud"],
+          "high": ["Significant Fines (> $1M)", "Consent Orders"],
+          "medium": ["Warning Letters", "Minor Fines (< $1M)"]
+        },
+        "action_on_critical": "reject",
+        "action_on_high": "senior_management_approval"
+      },
+      "error_message": "Regulatory enforcement history indicates unacceptable risk",
+      "priority": "high",
+      "description": "监管执法历史审查"
+    },
+    {
+      "rule_id": "WXPAY_040",
+      "category": "法律风险",
+      "field_name": "insurance_coverage",
+      "rule_type": "business",
+      "validation": {
+        "required": true,
+        "insurance_types": [
+          {
+            "type": "Professional Liability Insurance",
+            "min_coverage_usd": 1000000,
+            "required": true
+          },
+          {
+            "type": "Cyber Liability Insurance",
+            "min_coverage_usd": 2000000,
+            "required": true
+          },
+          {
+            "type": "Directors and Officers Insurance",
+            "min_coverage_usd": 1000000,
+            "required_for_large_merchants": true
+          },
+          {
+            "type": "Crime/Fidelity Insurance",
+            "min_coverage_usd": 500000,
+            "required_for_high_volume_merchants": true
+          }
+        ],
+        "validity_check": true,
+        "certificate_required": true
+      },
+      "error_message": "Required insurance coverage is missing or insufficient",
+      "priority": "medium",
+      "description": "保险覆盖审核"
+    },
+    {
+      "rule_id": "WXPAY_041",
+      "category": "合规承诺",
+      "field_name": "compliance_declaration",
+      "rule_type": "compliance",
+      "validation": {
+        "required": true,
+        "declarations": [
+          "Compliance with Local Laws and Regulations",
+          "No Involvement in Illegal Activities",
+          "Accuracy of Provided Information",
+          "Commitment to AML/CFT Compliance",
+          "Data Protection Compliance",
+          "Consumer Protection Compliance",
+          "Cooperation with Regulatory Inquiries",
+          "Reporting of Material Changes",
+          "Acceptance of Audit Rights"
+        ],
+        "signatory_requirements": {
+          "authorized_signatory": true,
+          "corporate_seal": true,
+          "date": true
+        }
+      },
+      "error_message": "Compliance declaration is incomplete or improperly executed",
+      "priority": "high",
+      "description": "合规承诺声明"
+    },
+    {
+      "rule_id": "WXPAY_042",
+      "category": "合规承诺",
+      "field_name": "ongoing_compliance_obligations",
+      "rule_type": "compliance",
+      "validation": {
+        "required": true,
+        "obligations": [
+          {
+            "obligation": "Annual Compliance Review",
+            "frequency": "annual",
+            "documentation": ["Updated KYC/KYB Documents", "Renewed Licenses"]
+          },
+          {
+            "obligation": "Transaction Volume Reporting",
+            "frequency": "monthly",
+            "threshold_usd": 1000000
+          },
+          {
+            "obligation": "Incident Reporting",
+            "frequency": "ad_hoc",
+            "reporting_window_hours": 24
+          },
+          {
+            "obligation": "Material Change Notification",
+            "frequency": "ad_hoc",
+            "reporting_window_days": 14
+          },
+          {
+            "obligation": "AML Training",
+            "frequency": "annual",
+            "documentation": ["Training Records", "Certification"]
+          }
+        ]
+      },
+      "error_message": "Ongoing compliance obligations must be acknowledged",
+      "priority": "high",
+      "description": "持续合规义务确认"
+    }
+  ]
+}
